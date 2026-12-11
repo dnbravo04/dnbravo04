@@ -1,5 +1,5 @@
 import React from "react";
-import man from "/me.png";
+import man from "/me.webp";
 import SocialLinks from "./MiniComponents/SocialLinks";
 
 const socialLinks = [
@@ -25,7 +25,7 @@ export const Title = () => {
           {/* Badge minimalista */}
           <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-manga-black text-manga-white border-l-4 border-manga-accent-olive">
             <div className="w-2 h-2 bg-manga-accent-olive"></div>
-            <span className="font-inter text-sm font-semibold tracking-[0.15em] uppercase">App Developer & QA Engineer</span>
+            <span className="font-inter text-sm font-semibold tracking-[0.15em] uppercase">QA Analyst</span>
           </div>
 
           {/* Name - professional typography */}
@@ -47,8 +47,8 @@ export const Title = () => {
           {/* Description en panel profesional */}
           <div className="relative bg-white border-l-4 border-manga-accent-olive p-8 shadow-panel">
             <p className="font-inter text-xl text-manga-gray-800 leading-relaxed">
-              Desarrollo <span className="font-semibold text-manga-black">aplicaciones móviles y web</span> con <span className="font-semibold text-manga-accent-olive">Flutter</span> y <span className="font-semibold text-manga-accent-blue">React</span>.
-              Especialista en <span className="font-semibold text-manga-black">QA y testing</span> para asegurar calidad en cada producto.
+              Encuentro lo que se rompe <span className="font-semibold text-manga-black">antes de que lo encuentre el usuario</span>.
+              Pruebas funcionales, de regresión y de API en <span className="font-semibold text-manga-accent-olive">software de salud</span>, con base de desarrollo en <span className="font-semibold text-manga-accent-blue">Flutter y React</span>.
             </p>
           </div>
 
@@ -80,7 +80,7 @@ export const Title = () => {
           <div className="relative bg-white border-4 border-manga-black p-3 shadow-panel-hover">
             <img
               src={man}
-              alt="Diego Bravo Arias - QA Engineer"
+              alt="Diego Bravo Arias - QA Analyst"
               className="w-full h-auto grayscale-[20%] contrast-110"
             />
             

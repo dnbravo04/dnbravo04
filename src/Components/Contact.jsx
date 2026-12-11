@@ -42,7 +42,7 @@ export const Contact = () => {
       <div className="max-w-4xl mx-auto text-center relative">
         <SectionTitle label="Contacto" title="HABLEMOS" dark />
         <p className="font-inter text-xl text-manga-gray-400 max-w-2xl mx-auto mb-20">
-          Abierto a oportunidades en desarrollo de apps y QA.
+          Abierto a oportunidades como QA Analyst (remoto o Bogotá).
         </p>
 
         {/* Contact cards */}

@@ -8,7 +8,7 @@ export const Footer = () => {
               Diego Bravo Arias
             </p>
             <p className="font-inter text-sm text-manga-gray-400">
-              App Developer & QA Engineer
+              QA Analyst
             </p>
           </div>
           

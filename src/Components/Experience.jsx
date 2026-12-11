@@ -1,20 +1,21 @@
 import React from "react";
 import { FaReact, FaNodeJs, FaGitAlt, FaHtml5, FaCss3Alt, FaDatabase } from "react-icons/fa";
-import { SiJavascript, SiTailwindcss, SiFirebase, SiVite, SiFlutter } from "react-icons/si";
+import { SiJavascript, SiTailwindcss, SiFirebase, SiVite, SiFlutter, SiPostman, SiJira, SiTypescript } from "react-icons/si";
 import SectionTitle from "./MiniComponents/SectionTitle";
 
 const experience = [
   {
-    role: "QA Engineer / Aprendiz",
+    role: "Asistente de Testing (QA)",
     company: "Sydicol",
     companyUrl: "https://www.sydicol.com.co/",
-    period: "2024 – 2025",
+    period: "Jul 2024 – Actualidad",
     tasks: [
-      "Ejecución de pruebas funcionales, de regresión y de UI en aplicaciones web y móviles",
-      "Documentación de casos de prueba y reporte detallado de bugs al equipo de desarrollo",
-      "Elaboración de manuales técnicos y guías de usuario para módulos del sistema",
-      "Capacitación a usuarios finales y apoyo en digitalización de procesos internos",
-      "Coordinación directa con el equipo de desarrollo para resolución ágil de defectos",
+      "QA de un software de gestión clínica (HIS) en migración de escritorio a web",
+      "Matrices de casos límite: en un módulo financiero, 73 casos y 35 fallas detectadas (duplicados, negativos y porcentajes > 100 % aceptados, opciones sin permisos)",
+      "34 hallazgos en reportes de otro módulo, 3 críticos (saldos que no cuadraban entre reportes)",
+      "Validación de módulos migrados contra la versión de escritorio, con reportes de bug reproducibles y evidencia",
+      "Acompañamiento de la salida a producción de un cliente: plan del go-live y análisis de causas raíz en 2.252 mensajes de soporte",
+      "Catálogo de 2.752 cambios de 539 commits para priorizar pruebas de regresión",
     ],
   },
   {
@@ -31,8 +32,11 @@ const experience = [
 ];
 
 const skills = [
+  { name: "Postman", icon: SiPostman },
+  { name: "Jira", icon: SiJira },
   { name: "Flutter", icon: SiFlutter },
   { name: "React", icon: FaReact },
+  { name: "TypeScript", icon: SiTypescript },
   { name: "JavaScript", icon: SiJavascript },
   { name: "Node.js", icon: FaNodeJs },
   { name: "HTML5", icon: FaHtml5 },
@@ -41,17 +45,21 @@ const skills = [
   { name: "Git", icon: FaGitAlt },
   { name: "Firebase", icon: SiFirebase },
   { name: "Vite", icon: SiVite },
-  { name: "SQL Básico", icon: FaDatabase },
+  { name: "SQL", icon: FaDatabase },
 ];
 
 const education = [
   {
     title: "Ingeniería Agrícola (en curso)",
-    institution: "Universidad Nacional de Colombia",
+    institution: "Universidad Nacional de Colombia · 2026 – Actualidad",
   },
   {
     title: "Tecnólogo en Análisis y Desarrollo de Software",
-    institution: "SENA",
+    institution: "SENA · 2021 – 2025",
+  },
+  {
+    title: "Bootcamp Desarrollo Web Frontend con React",
+    institution: "Bogotá Institute of Technology · 2023",
   },
 ];
 

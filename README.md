@@ -1,32 +1,41 @@
-# Hi, I'm Diego Bravo 👋🌱
+# Hi, I'm Diego Bravo 👋
 
-## About Me
+**QA Analyst** · Functional, regression and API testing · Healthcare software · Bogotá, Colombia
 
-Fullstack developer with hands-on experience in React, Firebase, and PHP/MVC, currently studying **Agricultural Engineering** at the Universidad Nacional de Colombia (UNAL). I'm building toward a specific intersection: technology that genuinely understands and serves agricultural systems — not tech for tech's sake.
+I find what breaks before users do. For 2+ years I've been testing a clinical management system (HIS) for healthcare providers during its migration from desktop to web.
 
-Outside of code, I play the violin, walk around the city with a camera, and cook when I get the chance.
+## What I do
 
-## What I'm doing
+- 🧪 **Edge-case test design** — in one module, 73 test cases surfaced 35 defects (duplicate records on double-click, negative values and percentages above 100 % accepted, actions without permission checks).
+- 🚀 **Go-live support** — planned a client's production rollout and analyzed 2,252 support messages to document root causes.
+- 🐞 **Reproducible bug reports** — exact path, input data, expected vs. actual result, and evidence.
+- 🔁 **Regression and migration testing** — comparing the new web version against the legacy desktop app so results don't change.
+- 📊 **Data checks** — 34 findings in one module's reports, 3 critical (balances that didn't match across reports).
 
-- 🎓 Studying Agricultural Engineering at UNAL
-- 💻 Building fullstack projects across web (React, Vite, Firebase) and mobile (Flutter), with CI/CD pipelines
-- 🌾 Exploring where software meets agriculture — that's the long game
-- 📍 Based in Bogotá, Colombia
+I come from development (Software Analysis and Development Technologist, SENA), so I read the code behind the bug and write automated tests too.
 
-## Tech Stack
+## Toolbox
 
-`React` `Vite` `Tailwind` `Firebase` `Flutter` `PHP/MVC` `GitHub Actions`
+**Testing:** `Postman` `Newman` `Playwright` `Jira` `SoapUI` `Vitest` `flutter_test`
+**Data & CI:** `SQL Server` `Power BI` `Git` `GitHub Actions`
+**Dev background:** `TypeScript` `React` `Flutter` `Firebase`
 
-## Featured Projects
+## Featured projects
 
-- **[PlantyLink](https://github.com/dnbravo04/PlantyLink)** — Hydroponic monitoring app (Flutter) that pairs with an ESP32 over NFC to stream real-time sensor data (pH, temperature, EC, tank levels) and enriches plant profiles via an external plant catalog API. My clearest example of where agriculture and software meet.
-- **[Territory Run](https://territory-run.netlify.app/)** — Gamified running app (Flutter) that turns runs into city-conquering territory challenges, with live tracking, achievements, and leaderboards. [18 commits / 93k+ lines authored](https://github.com/Cata1024/Running/commits?author=dnbravo04).
-- **[workshopsoftware](https://github.com/dnbravo04/workshopsoftware)** — Full motorcycle workshop management system built in PHP using the MVC pattern.
-- **[anaygabriel](https://github.com/dnbravo04/anaygabriel)** — Custom event invitation site with automated CI/CD deployment (React, Vite, Firebase).
+| Project | What it shows |
+|---|---|
+| **[api-testing-postman](https://github.com/dnbravo04/api-testing-postman)** | API test suite with **Postman + Newman** in GitHub Actions: chained CRUD, JSON Schema contract checks, auth/security, CSV data-driven runs. **7 bugs reported.** |
+| **[e2e-playwright](https://github.com/dnbravo04/e2e-playwright)** | End-to-end tests with **Playwright + TypeScript** and Page Object Model, on Chrome, Firefox and mobile in CI. **4 bugs reported**, one blocking checkout. |
+| **[PlantyLink](https://github.com/dnbravo04/PlantyLink)** | Flutter app paired with an ESP32 over NFC for hydroponic monitoring. **71 automated tests** (unit + widget), co-author of the requirements spec (SRS). |
+| **[Malla agrícola](https://github.com/dnbravo04/malla-agricola)** | Offline-first PWA (React 18 + TypeScript + Firebase). **79 Vitest tests** covering the business rules: prerequisites, GPA and semester planning. |
+| **[Territory Run](https://territory-run.netlify.app/)** | Gamified running app (Flutter, Riverpod, Google Maps). [18 of 20 commits authored](https://github.com/Cata1024/Running/commits?author=dnbravo04). |
+
+## Now
+
+- 🎯 Growing in **test automation**: API (Postman/Newman) and E2E (Playwright) suites running in CI.
+- 🎓 Studying Agricultural Engineering at Universidad Nacional de Colombia.
+- 🌎 English C1 · open to QA Analyst roles (remote or Bogotá).
 
 ## Connect
 
-- 🌐 [Portfolio](https://dnbravo.web.app)
-- 💼 Open to remote/flexible roles
-
-Thanks for stopping by 😄
+🌐 [Portfolio](https://dnbravo.web.app) · 💼 [LinkedIn](https://www.linkedin.com/in/dnbravo04/) · 📄 [Resume (ES)](https://dnbravo.web.app/cv-diego-bravo.pdf)

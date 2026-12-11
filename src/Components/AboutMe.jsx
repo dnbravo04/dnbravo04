@@ -83,15 +83,12 @@ export const AboutMe = () => {
               <p className="font-inter text-xl text-manga-gray-800 leading-relaxed">
                 Soy{" "}
                 <span className="font-semibold text-manga-black">
-                  desarrollador de aplicaciones
+                  QA Analyst
                 </span>{" "}
-                y{" "}
-                <span className="font-semibold text-manga-black">
-                  QA Engineer
-                </span>{" "}
-                con experiencia en Flutter, React y testing manual de
-                aplicaciones web. Formado en el SENA.
-                {/* ⚠️ Revisa: si BYU-Idaho no está confirmado, no lo pongas aquí */}
+                con más de 2 años probando software clínico: diseño casos
+                límite, reporto bugs reproducibles y valido migraciones de
+                escritorio a web. Tecnólogo en Análisis y Desarrollo de
+                Software (SENA).
               </p>
             </div>
 
@@ -110,15 +107,16 @@ export const AboutMe = () => {
             {/* Panel terciario — el más discreto, solo texto */}
             <div className="border-l-4 border-manga-accent-blue pl-8 py-2">
               <p className="font-inter text-lg text-manga-gray-600 leading-relaxed">
-                Combino desarrollo con{" "}
+                Vengo del desarrollo con{" "}
                 <span className="font-semibold text-manga-accent-olive">
                   Flutter
                 </span>{" "}
                 y{" "}
                 <span className="font-semibold text-manga-accent-blue">
                   React
-                </span>{" "}
-                con expertise en QA para crear productos de alta calidad.
+                </span>
+                : entiendo el código detrás de cada falla y automatizo pruebas de
+                API (Postman + Newman) y end-to-end (Playwright) en CI.
               </p>
             </div>
 

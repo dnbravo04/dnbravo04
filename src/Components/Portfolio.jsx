@@ -1,8 +1,25 @@
 import React from "react";
-import project1 from "/territory-run.png";
-import project2 from "/academia-ukelele.png";
-import project3 from "/PlantyLink.png";
+import project1 from "/territory-run.webp";
+import project2 from "/academia-ukelele.webp";
+import project3 from "/PlantyLink.webp";
 import SectionTitle from "./MiniComponents/SectionTitle";
+
+const qaProjects = [
+  {
+    title: "Pruebas de API · Restful Booker",
+    problem: "Una API de reservas sin validaciones: ¿qué pasa con fechas invertidas, precios negativos o sin token?",
+    solution: "Suite en Postman que corre con Newman en GitHub Actions: CRUD encadenado, contrato con JSON Schema, seguridad y pruebas con datos desde CSV. 50 verificaciones y 7 defectos reportados.",
+    stack: ["Postman", "Newman", "GitHub Actions", "7 bugs"],
+    link: "https://github.com/dnbravo04/api-testing-postman",
+  },
+  {
+    title: "Pruebas E2E · Sauce Demo",
+    problem: "Una tienda en línea donde un usuario no puede terminar la compra y nadie lo ha detectado",
+    solution: "22 casos end-to-end con Playwright y TypeScript (Page Object Model) en Chrome, Firefox y móvil. 4 defectos reportados, uno crítico que bloquea el checkout.",
+    stack: ["Playwright", "TypeScript", "CI", "4 bugs"],
+    link: "https://github.com/dnbravo04/e2e-playwright",
+  },
+];
 
 const projects = [
   {
@@ -25,8 +42,8 @@ const projects = [
     image: project3,
     title: "PlantyLink",
     problem: "Falta de herramientas accesibles para monitorear parámetros críticos en cultivos hidropónicos domésticos e institucionales",
-    solution: "App movil integrada con dispositivos IoT para monitorear, regar y fertilizar plantas caseras y cultivos hidroponicos que puede ser utilizado en hogares, por agricultores novatos y estudiantes e investigadores.",
-    stack: ["Flutter", "Firebase", "IoT"],
+    solution: "App móvil vinculada por NFC a un ESP32 para monitorear pH, temperatura y niveles del tanque, y controlar riego y fertilización. 71 pruebas automatizadas (unitarias y de widgets).",
+    stack: ["Flutter", "Firebase", "IoT", "71 pruebas"],
     link: "https://plantylink.netlify.app/",
   },
 ];
@@ -40,6 +57,48 @@ export const Portfolio = () => {
       <div className="max-w-7xl mx-auto relative">
         <SectionTitle label="Portfolio" title="MIS PROYECTOS" />
 
+        {/* Proyectos de QA: van primero porque son la evidencia principal para el rol */}
+        <h3 className="font-display text-xl text-manga-black mb-6 border-l-4 border-manga-accent-olive pl-3">
+          PROYECTOS DE QA Y AUTOMATIZACIÓN
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          {qaProjects.map((project, index) => (
+            <a
+              key={project.title}
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block bg-white border-2 border-manga-gray-300 p-8 shadow-panel hover:shadow-panel-hover hover:border-manga-black transition-all animate-slide-up"
+              style={{ animationDelay: `${index * 100}ms` }}
+            >
+              <h4 className="font-display text-2xl text-manga-black mb-5 group-hover:text-manga-accent-olive transition-colors">
+                {project.title.toUpperCase()}
+              </h4>
+              <div className="space-y-4 mb-5">
+                <div className="border-l-2 border-manga-accent-olive pl-4">
+                  <p className="font-inter text-xs font-semibold text-manga-gray-600 mb-2 uppercase tracking-wider">Reto</p>
+                  <p className="font-inter text-sm text-manga-gray-800 leading-relaxed">{project.problem}</p>
+                </div>
+                <div className="border-l-2 border-manga-accent-olive-light pl-4">
+                  <p className="font-inter text-xs font-semibold text-manga-gray-600 mb-2 uppercase tracking-wider">Qué hice</p>
+                  <p className="font-inter text-sm text-manga-gray-800 leading-relaxed">{project.solution}</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2 mb-5">
+                {project.stack.map((tech) => (
+                  <span key={tech} className="bg-manga-gray-100 border border-manga-gray-300 px-4 py-2 font-inter text-xs font-medium text-manga-gray-700">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <span className="text-manga-accent-olive font-inter text-sm font-semibold">Ver en GitHub →</span>
+            </a>
+          ))}
+        </div>
+
+        <h3 className="font-display text-xl text-manga-black mb-6 border-l-4 border-manga-accent-olive pl-3">
+          DESARROLLO
+        </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
             <div
