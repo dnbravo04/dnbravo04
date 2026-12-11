@@ -3,21 +3,41 @@ import violin from "/violin.jpg";
 import guitarra from "/guitarra.jpg";
 import atardecer from "/imagen atardecer.jpg";
 import SectionTitle from "./MiniComponents/SectionTitle";
+import { useLang, usePick } from "../i18n.jsx";
 
-const photos = [
-  { src: violin, alt: "Diego Bravo tocando el violín", label: "Violín" },
-  { src: guitarra, alt: "Diego Bravo tocando la guitarra", label: "Guitarra" },
-  { src: atardecer, alt: "Atardecer fotografiado por Diego Bravo", label: "Atardecer" },
-];
+const PHOTOS = {
+  es: [
+    { src: violin, alt: "Diego Bravo tocando el violín", label: "Violín" },
+    { src: guitarra, alt: "Diego Bravo tocando la guitarra", label: "Guitarra" },
+    { src: atardecer, alt: "Atardecer fotografiado por Diego Bravo", label: "Atardecer" },
+  ],
+  en: [
+    { src: violin, alt: "Diego Bravo playing the violin", label: "Violin" },
+    { src: guitarra, alt: "Diego Bravo playing the guitar", label: "Guitar" },
+    { src: atardecer, alt: "Sunset photographed by Diego Bravo", label: "Sunset" },
+  ],
+};
 
-const interests = [
-  { icon: "🎵", text: "Canto" },
-  { icon: "📸", text: "Fotografía" },
-  { icon: "💻", text: "Tecnología" },
-  { icon: "🎮", text: "Gaming" },
-];
+const INTERESTS = {
+  es: [
+    { icon: "🎵", text: "Canto" },
+    { icon: "📸", text: "Fotografía" },
+    { icon: "💻", text: "Tecnología" },
+    { icon: "🎮", text: "Gaming" },
+  ],
+  en: [
+    { icon: "🎵", text: "Singing" },
+    { icon: "📸", text: "Photography" },
+    { icon: "💻", text: "Technology" },
+    { icon: "🎮", text: "Gaming" },
+  ],
+};
 
 export const AboutMe = () => {
+  const { lang } = useLang();
+  const pick = usePick();
+  const photos = PHOTOS[lang];
+  const interests = INTERESTS[lang];
   return (
     <section
       id="about"
@@ -27,7 +47,7 @@ export const AboutMe = () => {
       <div className="absolute inset-0 bg-screentone"></div>
 
       <div className="max-w-7xl mx-auto relative">
-        <SectionTitle label="Sobre mí" title="UN POCO SOBRE MÍ" />
+        <SectionTitle label={pick({ es: "Sobre mí", en: "About me" })} title={pick({ es: "UN POCO SOBRE MÍ", en: "A LITTLE ABOUT ME" })} />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Fotos — layout asimétrico con violín dominante */}
@@ -81,47 +101,51 @@ export const AboutMe = () => {
             {/* Panel principal — más prominente: borde completo + fondo sutil */}
             <div className="bg-manga-gray-50 border-2 border-manga-black p-8 shadow-panel">
               <p className="font-inter text-xl text-manga-gray-800 leading-relaxed">
-                Soy{" "}
+                {lang === "es" ? "Soy" : "I'm a"}{" "}
                 <span className="font-semibold text-manga-black">
                   QA Analyst
                 </span>{" "}
-                con más de 2 años probando software clínico: diseño casos
-                límite, reporto bugs reproducibles y valido migraciones de
-                escritorio a web. Tecnólogo en Análisis y Desarrollo de
-                Software (SENA).
+                {pick({
+                  es: "con más de 2 años probando software clínico: diseño casos límite, reporto bugs reproducibles y valido migraciones de escritorio a web. Tecnólogo en Análisis y Desarrollo de Software (SENA).",
+                  en: "with 2+ years testing clinical software: I design edge-case tests, write reproducible bug reports and validate desktop-to-web migrations. Software Analysis and Development Technologist (SENA).",
+                })}
               </p>
             </div>
 
             {/* Panel secundario — border-l, menos peso visual */}
             <div className="border-l-4 border-manga-accent-olive pl-8 py-2">
               <p className="font-inter text-lg text-manga-gray-700 leading-relaxed">
-                También curso{" "}
+                {pick({ es: "También curso", en: "I'm also studying" })}{" "}
                 <span className="font-semibold text-manga-black">
-                  Ingeniería Agrícola
+                  {pick({ es: "Ingeniería Agrícola", en: "Agricultural Engineering" })}
                 </span>{" "}
-                en la Universidad Nacional de Colombia 🌱 — perspectiva
-                interdisciplinaria para resolver problemas complejos.
+                {pick({
+                  es: "en la Universidad Nacional de Colombia 🌱 — perspectiva interdisciplinaria para resolver problemas complejos.",
+                  en: "at Universidad Nacional de Colombia 🌱 — an interdisciplinary lens for solving complex problems.",
+                })}
               </p>
             </div>
 
             {/* Panel terciario — el más discreto, solo texto */}
             <div className="border-l-4 border-manga-accent-blue pl-8 py-2">
               <p className="font-inter text-lg text-manga-gray-600 leading-relaxed">
-                Vengo del desarrollo con{" "}
+                {pick({ es: "Vengo del desarrollo con", en: "I come from development with" })}{" "}
                 <span className="font-semibold text-manga-accent-olive">
                   Flutter
                 </span>{" "}
-                y{" "}
+                {pick({ es: "y", en: "and" })}{" "}
                 <span className="font-semibold text-manga-accent-blue">
                   React
                 </span>
-                : entiendo el código detrás de cada falla y automatizo pruebas de
-                API (Postman + Newman) y end-to-end (Playwright) en CI.
+                {pick({
+                  es: ": entiendo el código detrás de cada falla y automatizo pruebas de API (Postman + Newman) y end-to-end (Playwright) en CI.",
+                  en: ": I understand the code behind each bug and automate API (Postman + Newman) and end-to-end (Playwright) tests in CI.",
+                })}
               </p>
             </div>
 
             {/* Badges — sin hover porque no son interactivos */}
-            <div className="flex flex-wrap gap-4" role="list" aria-label="Intereses personales">
+            <div className="flex flex-wrap gap-4" role="list" aria-label={pick({ es: "Intereses personales", en: "Personal interests" })}>
               {interests.map((interest, index) => (
                 <div
                   key={index}

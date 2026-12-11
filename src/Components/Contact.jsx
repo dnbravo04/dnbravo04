@@ -1,6 +1,7 @@
 import React from "react";
 import { FaEnvelope, FaLinkedin, FaGithub, FaWhatsapp } from "react-icons/fa";
 import SectionTitle from "./MiniComponents/SectionTitle";
+import { usePick } from "../i18n.jsx";
 
 const contactLinks = [
   {
@@ -34,15 +35,16 @@ const contactLinks = [
 ];
 
 export const Contact = () => {
+  const pick = usePick();
   return (
     <section id="contact" className="py-20 px-4 bg-manga-black relative overflow-hidden">
       {/* Subtle pattern */}
       <div className="absolute inset-0 bg-halftone bg-halftone opacity-5"></div>
 
       <div className="max-w-4xl mx-auto text-center relative">
-        <SectionTitle label="Contacto" title="HABLEMOS" dark />
+        <SectionTitle label={pick({ es: "Contacto", en: "Contact" })} title={pick({ es: "HABLEMOS", en: "LET'S TALK" })} dark />
         <p className="font-inter text-xl text-manga-gray-400 max-w-2xl mx-auto mb-20">
-          Abierto a oportunidades como QA Analyst (remoto o Bogotá).
+          {pick({ es: "Abierto a oportunidades como QA Analyst (remoto o Bogotá).", en: "Open to QA Analyst opportunities (remote or Bogotá, Colombia)." })}
         </p>
 
         {/* Contact cards */}
@@ -79,7 +81,7 @@ export const Contact = () => {
           className="inline-flex items-center gap-3 bg-manga-accent-olive text-white px-10 py-5 font-inter font-semibold border-b-4 border-manga-accent-olive-dark hover:border-manga-black transition-all group"
         >
           <FaEnvelope className="text-2xl" />
-          <span className="text-lg">Enviar Email</span>
+          <span className="text-lg">{pick({ es: "Enviar Email", en: "Send Email" })}</span>
           <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>

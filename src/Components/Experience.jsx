@@ -2,34 +2,64 @@ import React from "react";
 import { FaReact, FaNodeJs, FaGitAlt, FaHtml5, FaCss3Alt, FaDatabase } from "react-icons/fa";
 import { SiJavascript, SiTailwindcss, SiFirebase, SiVite, SiFlutter, SiPostman, SiJira, SiTypescript } from "react-icons/si";
 import SectionTitle from "./MiniComponents/SectionTitle";
+import { useLang, usePick } from "../i18n.jsx";
 
-const experience = [
-  {
-    role: "Asistente de Testing (QA)",
-    company: "Sydicol",
-    companyUrl: "https://www.sydicol.com.co/",
-    period: "Jul 2024 – Actualidad",
-    tasks: [
-      "QA de un software de gestión clínica (HIS) en migración de escritorio a web",
-      "Matrices de casos límite: en un módulo financiero, 73 casos y 35 fallas detectadas (duplicados, negativos y porcentajes > 100 % aceptados, opciones sin permisos)",
-      "34 hallazgos en reportes de otro módulo, 3 críticos (saldos que no cuadraban entre reportes)",
-      "Validación de módulos migrados contra la versión de escritorio, con reportes de bug reproducibles y evidencia",
-      "Acompañamiento de la salida a producción de un cliente: plan del go-live y análisis de causas raíz en 2.252 mensajes de soporte",
-      "Catálogo de 2.752 cambios de 539 commits para priorizar pruebas de regresión",
-    ],
-  },
-  {
-    role: "Desarrollador de Apps (Proyectos Personales)",
-    company: "Freelance / Personal",
-    period: "2023 – Presente",
-    tasks: [
-      "Desarrollo de aplicaciones móviles con Flutter y aplicaciones web con React",
-      "Diseño e implementación de interfaces de usuario responsivas y nativas",
-      "Gestión de repositorios con Git y GitHub",
-      "Deploy en Firebase Hosting y configuración de CI/CD básico",
-    ],
-  },
-];
+const EXPERIENCE = {
+  es: [
+    {
+      role: "Asistente de Testing (QA)",
+      company: "Sydicol",
+      companyUrl: "https://www.sydicol.com.co/",
+      period: "Jul 2024 – Actualidad",
+      tasks: [
+        "QA de un software de gestión clínica (HIS) en migración de escritorio a web",
+        "Matrices de casos límite: en un módulo financiero, 73 casos y 35 fallas detectadas (duplicados, negativos y porcentajes > 100 % aceptados, opciones sin permisos)",
+        "34 hallazgos en reportes de otro módulo, 3 críticos (saldos que no cuadraban entre reportes)",
+        "Validación de módulos migrados contra la versión de escritorio, con reportes de bug reproducibles y evidencia",
+        "Acompañamiento de la salida a producción de un cliente: plan del go-live y análisis de causas raíz en 2.252 mensajes de soporte",
+        "Catálogo de 2.752 cambios de 539 commits para priorizar pruebas de regresión",
+      ],
+    },
+    {
+      role: "Desarrollador de Apps (Proyectos Personales)",
+      company: "Freelance / Personal",
+      period: "2023 – Presente",
+      tasks: [
+        "Desarrollo de aplicaciones móviles con Flutter y aplicaciones web con React",
+        "Diseño e implementación de interfaces de usuario responsivas y nativas",
+        "Gestión de repositorios con Git y GitHub",
+        "Deploy en Firebase Hosting y configuración de CI/CD básico",
+      ],
+    },
+  ],
+  en: [
+    {
+      role: "Testing Assistant (QA)",
+      company: "Sydicol",
+      companyUrl: "https://www.sydicol.com.co/",
+      period: "Jul 2024 – Present",
+      tasks: [
+        "QA for a clinical management system (HIS) migrating from desktop to web",
+        "Edge-case test matrices: in a finance module, 73 test cases found 35 defects (duplicates, negative values and percentages > 100 % accepted, options without permission checks)",
+        "34 findings in another module's reports, 3 critical (balances that didn't match across reports)",
+        "Validation of migrated features against the desktop version, with reproducible bug reports and evidence",
+        "Supported a client's go-live: rollout plan and root-cause analysis of 2,252 support messages",
+        "Catalogued 2,752 changes from 539 commits to prioritize regression testing",
+      ],
+    },
+    {
+      role: "App Developer (Personal Projects)",
+      company: "Freelance / Personal",
+      period: "2023 – Present",
+      tasks: [
+        "Mobile apps with Flutter and web apps with React",
+        "Responsive and native user interface design and implementation",
+        "Repository management with Git and GitHub",
+        "Firebase Hosting deployments and basic CI/CD setup",
+      ],
+    },
+  ],
+};
 
 const skills = [
   { name: "Postman", icon: SiPostman },
@@ -48,35 +78,45 @@ const skills = [
   { name: "SQL", icon: FaDatabase },
 ];
 
-const education = [
-  {
-    title: "Ingeniería Agrícola (en curso)",
-    institution: "Universidad Nacional de Colombia · 2026 – Actualidad",
-  },
-  {
-    title: "Tecnólogo en Análisis y Desarrollo de Software",
-    institution: "SENA · 2021 – 2025",
-  },
-  {
-    title: "Bootcamp Desarrollo Web Frontend con React",
-    institution: "Bogotá Institute of Technology · 2023",
-  },
-];
+const EDUCATION = {
+  es: [
+    { title: "Ingeniería Agrícola (en curso)", institution: "Universidad Nacional de Colombia · 2026 – Actualidad" },
+    { title: "Tecnólogo en Análisis y Desarrollo de Software", institution: "SENA · 2021 – 2025" },
+    { title: "Bootcamp Desarrollo Web Frontend con React", institution: "Bogotá Institute of Technology · 2023" },
+  ],
+  en: [
+    { title: "Agricultural Engineering (in progress)", institution: "Universidad Nacional de Colombia · 2026 – Present" },
+    { title: "Software Analysis and Development Technologist", institution: "SENA · 2021 – 2025" },
+    { title: "Frontend Web Development Bootcamp (React)", institution: "Bogotá Institute of Technology · 2023" },
+  ],
+};
 
-const workflow = [
-  { step: "01", title: "Identificación", desc: "Detección y reproducción de bugs en apps móviles y web", icon: "🔍" },
-  { step: "02", title: "Documentación", desc: "Casos de prueba detallados, evidencia y reportes claros", icon: "📝" },
-  { step: "03", title: "Comunicación", desc: "Coordinación directa con developers para resolución ágil", icon: "💬" },
-];
+const WORKFLOW = {
+  es: [
+    { step: "01", title: "Identificación", desc: "Detección y reproducción de bugs en apps móviles y web", icon: "🔍" },
+    { step: "02", title: "Documentación", desc: "Casos de prueba detallados, evidencia y reportes claros", icon: "📝" },
+    { step: "03", title: "Comunicación", desc: "Coordinación directa con developers para resolución ágil", icon: "💬" },
+  ],
+  en: [
+    { step: "01", title: "Identify", desc: "Find and reproduce bugs in mobile and web apps", icon: "🔍" },
+    { step: "02", title: "Document", desc: "Detailed test cases, evidence and clear reports", icon: "📝" },
+    { step: "03", title: "Communicate", desc: "Work directly with developers for fast resolution", icon: "💬" },
+  ],
+};
 
 export const Experience = () => {
+  const { lang } = useLang();
+  const pick = usePick();
+  const experience = EXPERIENCE[lang];
+  const education = EDUCATION[lang];
+  const workflow = WORKFLOW[lang];
   return (
     <section id="resume" className="py-20 px-4 bg-white relative overflow-hidden">
       {/* Subtle pattern */}
       <div className="absolute inset-0 bg-screentone"></div>
 
       <div className="max-w-7xl mx-auto relative">
-        <SectionTitle label="Experiencia" title="EXPERIENCIA & HABILIDADES" />
+        <SectionTitle label={pick({ es: "Experiencia", en: "Experience" })} title={pick({ es: "EXPERIENCIA & HABILIDADES", en: "EXPERIENCE & SKILLS" })} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Columna izquierda - 2/3 */}
@@ -85,7 +125,7 @@ export const Experience = () => {
             <div>
               <h3 className="font-display text-2xl text-manga-black mb-8 flex items-center gap-3">
                 <div className="w-1 h-8 bg-manga-accent-olive"></div>
-                Experiencia Laboral
+                {pick({ es: "Experiencia Laboral", en: "Work Experience" })}
               </h3>
               {experience.map((exp, index) => (
                 <div key={exp.role} className="bg-white border-2 border-manga-gray-300 p-8 shadow-panel hover:shadow-panel-hover hover:border-manga-black transition-all animate-slide-up mb-6" style={{ animationDelay: `${index * 100}ms` }}>
@@ -122,7 +162,7 @@ export const Experience = () => {
             <div>
               <h3 className="font-display text-2xl text-manga-black mb-8 flex items-center gap-3">
                 <div className="w-1 h-8 bg-manga-accent-olive-light"></div>
-                Educación
+                {pick({ es: "Educación", en: "Education" })}
               </h3>
               {education.map((edu, index) => (
                 <div key={edu.title} className="bg-white border-2 border-manga-gray-300 p-8 shadow-panel hover:shadow-panel-hover hover:border-manga-black transition-all animate-slide-up mb-6" style={{ animationDelay: `${index * 100}ms` }}>
@@ -135,7 +175,7 @@ export const Experience = () => {
             {/* MI WORKFLOW DE TESTING */}
             <div className="bg-manga-black p-8 md:p-12 border-t-4 border-manga-accent-olive relative">
               <h3 className="font-display text-3xl md:text-4xl text-white mb-10 text-center">
-                MI WORKFLOW DE TESTING
+                {pick({ es: "MI WORKFLOW DE TESTING", en: "MY TESTING WORKFLOW" })}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {workflow.map((item, index) => (
@@ -144,7 +184,7 @@ export const Experience = () => {
                       <div className="text-5xl mb-4">{item.icon}</div>
                       <div className="inline-flex items-center gap-2 px-3 py-1 bg-manga-accent-olive text-white font-inter text-xs font-bold tracking-wider mb-3">
                         <div className="w-1.5 h-1.5 bg-white"></div>
-                        PASO {item.step}
+                        {pick({ es: "PASO", en: "STEP" })} {item.step}
                       </div>
                       <h4 className="font-display text-xl text-manga-black mb-2">
                         {item.title.toUpperCase()}
@@ -170,7 +210,7 @@ export const Experience = () => {
           <div>
             <h3 className="font-display text-2xl text-manga-black mb-6 flex items-center gap-3">
               <div className="w-1 h-8 bg-manga-accent-olive"></div>
-              Habilidades
+              {pick({ es: "Habilidades", en: "Skills" })}
             </h3>
             <div className="grid grid-cols-2 gap-3 mb-8">
               {skills.map((skill, index) => (
@@ -187,7 +227,7 @@ export const Experience = () => {
             </div>
 
             {/* Descargar CV (español e inglés) */}
-            <div className="grid grid-cols-1 gap-3">
+            <div className={`flex gap-3 ${lang === "en" ? "flex-col-reverse" : "flex-col"}`}>
               <a
                 href="/cv-diego-bravo.pdf"
                 download="CV_QA_Diego_Bravo_ES.pdf"

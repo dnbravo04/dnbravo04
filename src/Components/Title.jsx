@@ -1,6 +1,7 @@
 import React from "react";
 import man from "/me.webp";
 import SocialLinks from "./MiniComponents/SocialLinks";
+import { useLang, usePick } from "../i18n.jsx";
 
 const socialLinks = [
   { href: "https://www.linkedin.com/in/dnbravo04/", label: "LinkedIn" },
@@ -8,6 +9,8 @@ const socialLinks = [
 ];
 
 export const Title = () => {
+  const { lang } = useLang();
+  const pick = usePick();
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-paper pt-20">
       {/* Manga screentone pattern */}
@@ -47,8 +50,17 @@ export const Title = () => {
           {/* Description en panel profesional */}
           <div className="relative bg-white border-l-4 border-manga-accent-olive p-8 shadow-panel">
             <p className="font-inter text-xl text-manga-gray-800 leading-relaxed">
-              Encuentro lo que se rompe <span className="font-semibold text-manga-black">antes de que lo encuentre el usuario</span>.
-              Pruebas funcionales, de regresión y de API en <span className="font-semibold text-manga-accent-olive">software de salud</span>, con base de desarrollo en <span className="font-semibold text-manga-accent-blue">Flutter y React</span>.
+              {lang === "es" ? (
+                <>
+                  Encuentro lo que se rompe <span className="font-semibold text-manga-black">antes de que lo encuentre el usuario</span>.
+                  Pruebas funcionales, de regresión y de API en <span className="font-semibold text-manga-accent-olive">software de salud</span>, con base de desarrollo en <span className="font-semibold text-manga-accent-blue">Flutter y React</span>.
+                </>
+              ) : (
+                <>
+                  I find what breaks <span className="font-semibold text-manga-black">before users do</span>.
+                  Functional, regression and API testing in <span className="font-semibold text-manga-accent-olive">healthcare software</span>, with a development background in <span className="font-semibold text-manga-accent-blue">Flutter and React</span>.
+                </>
+              )}
             </p>
           </div>
 
@@ -58,13 +70,13 @@ export const Title = () => {
               href="#contact"
               className="group relative px-10 py-4 bg-manga-black text-manga-white font-inter font-semibold border-b-4 border-manga-gray-900 hover:border-manga-accent-olive transition-all overflow-hidden"
             >
-              <span className="relative z-10">Contáctame</span>
+              <span className="relative z-10">{pick({ es: "Contáctame", en: "Contact me" })}</span>
             </a>
             <a
               href="#projects"
               className="group relative px-10 py-4 bg-white text-manga-black font-inter font-semibold border-2 border-manga-gray-300 hover:border-manga-black transition-all"
             >
-              <span className="relative z-10">Ver Proyectos</span>
+              <span className="relative z-10">{pick({ es: "Ver Proyectos", en: "View Projects" })}</span>
             </a>
           </div>
 
@@ -86,7 +98,7 @@ export const Title = () => {
             
             {/* Badge disponible minimalista */}
             <div className="absolute -bottom-4 -right-4 bg-manga-accent-olive text-white px-6 py-3 border-2 border-manga-black shadow-manga-lg">
-              <span className="font-inter text-sm font-bold tracking-wide">DISPONIBLE</span>
+              <span className="font-inter text-sm font-bold tracking-wide">{pick({ es: "DISPONIBLE", en: "AVAILABLE" })}</span>
             </div>
 
             {/* Líneas de velocidad sutiles */}

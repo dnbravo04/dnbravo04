@@ -1,17 +1,49 @@
 import React, { useState, useEffect } from "react";
+import { useLang } from "../i18n.jsx";
 
-const navItems = [
-  { href: "#hero", label: "Inicio" },
-  { href: "#about", label: "Sobre mí" },
-  { href: "#projects", label: "Proyectos" },
-  { href: "#resume", label: "CV" },
-  { href: "#contact", label: "Contacto" },
-];
+const NAV = {
+  es: [
+    { href: "#hero", label: "Inicio" },
+    { href: "#about", label: "Sobre mí" },
+    { href: "#projects", label: "Proyectos" },
+    { href: "#resume", label: "CV" },
+    { href: "#contact", label: "Contacto" },
+  ],
+  en: [
+    { href: "#hero", label: "Home" },
+    { href: "#about", label: "About" },
+    { href: "#projects", label: "Projects" },
+    { href: "#resume", label: "Resume" },
+    { href: "#contact", label: "Contact" },
+  ],
+};
+
+// Botón ES | EN
+const LangToggle = ({ className = "" }) => {
+  const { lang, setLang } = useLang();
+  return (
+    <div className={`flex border-2 border-manga-black font-inter text-xs font-bold ${className}`} role="group" aria-label={lang === "es" ? "Idioma" : "Language"}>
+      {["es", "en"].map((code) => (
+        <button
+          key={code}
+          type="button"
+          onClick={() => setLang(code)}
+          aria-pressed={lang === code}
+          className={`px-3 py-1.5 transition-colors ${lang === code ? "bg-manga-black text-white" : "bg-white text-manga-black hover:bg-manga-gray-100"}`}
+        >
+          {code.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+};
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const { lang } = useLang();
+  const navItems = NAV[lang];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -80,11 +112,15 @@ export const Navbar = () => {
           })}
         </ul>
 
+        <LangToggle className="hidden md:flex ml-4" />
+
         {/* Mobile toggle */}
+        <div className="md:hidden flex items-center gap-2">
+        <LangToggle />
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden p-2 text-manga-black hover:text-manga-accent-olive transition-colors"
-          aria-label="Abrir menú de navegación"
+          aria-label={lang === "es" ? "Abrir menú de navegación" : "Open navigation menu"}
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {isOpen ? (
@@ -94,6 +130,7 @@ export const Navbar = () => {
             )}
           </svg>
         </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
