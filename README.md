@@ -6,11 +6,11 @@ I find what breaks before users do. For 2+ years I've been testing a clinical ma
 
 ## What I do
 
-- 🧪 **Edge-case test design** — in one module, 73 test cases surfaced 35 defects (duplicate records on double-click, negative values and percentages above 100 % accepted, actions without permission checks).
-- 🚀 **Go-live support** — planned a client's production rollout and analyzed 2,252 support messages to document root causes.
+- 🧪 **Edge-case test design** — 73 edge-case tests for one module, with 35 reproducible defects reported.
+- 🚀 **Go-live support** — planned a client's production rollout and ran on-site tests with users.
 - 🐞 **Reproducible bug reports** — exact path, input data, expected vs. actual result, and evidence.
 - 🔁 **Regression and migration testing** — comparing the new web version against the legacy desktop app so results don't change.
-- 📊 **Data checks** — 34 findings in one module's reports, 3 critical (balances that didn't match across reports).
+- 📊 **Report checks** — reviewed 37 reports across two modules.
 
 I come from development (Software Analysis and Development Technologist, SENA), so I read the code behind the bug and write automated tests too.
 
