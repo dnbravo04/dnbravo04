@@ -13,11 +13,11 @@ const EXPERIENCE = {
       period: "Jul 2024 – Actualidad",
       tasks: [
         "QA de un software de gestión clínica (HIS) en migración de escritorio a web",
-        "Matrices de casos límite: en un módulo financiero, 73 casos y 35 fallas detectadas (duplicados, negativos y porcentajes > 100 % aceptados, opciones sin permisos)",
-        "34 hallazgos en reportes de otro módulo, 3 críticos (saldos que no cuadraban entre reportes)",
-        "Validación de módulos migrados contra la versión de escritorio, con reportes de bug reproducibles y evidencia",
-        "Acompañamiento de la salida a producción de un cliente: plan del go-live y análisis de causas raíz en 2.252 mensajes de soporte",
-        "Catálogo de 2.752 cambios de 539 commits para priorizar pruebas de regresión",
+        "Diseño y ejecución de 73 casos límite en dos rondas para un módulo, con 35 defectos reportados con pasos, datos y evidencia",
+        "Validación de módulos migrados contra la versión de escritorio y revisión de 37 reportes",
+        "Estandarización del proceso de pruebas y priorización de la regresión a partir de más de 2.700 cambios catalogados",
+        "Acompañamiento de la salida a producción de un cliente: plan de 13 actividades y pruebas presenciales con usuarios",
+        "Base de más de 1.100 FAQs y manuales de usuario",
       ],
     },
     {
@@ -40,11 +40,11 @@ const EXPERIENCE = {
       period: "Jul 2024 – Present",
       tasks: [
         "QA for a clinical management system (HIS) migrating from desktop to web",
-        "Edge-case test matrices: in a finance module, 73 test cases found 35 defects (duplicates, negative values and percentages > 100 % accepted, options without permission checks)",
-        "34 findings in another module's reports, 3 critical (balances that didn't match across reports)",
-        "Validation of migrated features against the desktop version, with reproducible bug reports and evidence",
-        "Supported a client's go-live: rollout plan and root-cause analysis of 2,252 support messages",
-        "Catalogued 2,752 changes from 539 commits to prioritize regression testing",
+        "Designed and ran 73 edge-case tests in two rounds for one module and reported 35 reproducible defects",
+        "Validated migrated modules against the desktop version and reviewed 37 reports",
+        "Standardized the testing process and prioritized regression testing from 2,700+ catalogued changes",
+        "Supported a client's go-live: a 13-activity plan and on-site tests with users",
+        "Built a knowledge base of 1,100+ FAQs and user manuals",
       ],
     },
     {
